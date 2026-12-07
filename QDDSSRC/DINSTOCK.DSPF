@@ -1,4 +1,4 @@
-     A*%%TS  SD  20260812  175817  BRIANHD71   REL-V7R5M0  5770-WDS
+     A*%%TS  SD  20261207  035108  BRIANHD71   REL-V7R5M0  5770-WDS
      A*===============================================================
      A* FILE NAME : dInvMaster
      A* DESCRIPTION: STOCK'N TRADE Application Display
@@ -86,33 +86,36 @@
      A                                  2 27'View Item'
      A                                      COLOR(WHT)
      A* --- Inventory Fields (Output Only) ---
-     A                                  4  2'Item Number.:'
+     A                                  4  2'Item Number..:'
      A                                      DSPATR(HI)
      A            W0ITEM         5A  O  4 17COLOR(GRN)
-     A                                  5  2'Category....:'
+     A                                  5  2'Category.....:'
      A                                      DSPATR(HI)
      A            W0CAT         25A  O  5 17
-     A                                  6  2'Description.:'
+     A                                  6  2'Description..:'
      A                                      DSPATR(HI)
      A            W0DESC        45A  O  6 17
-     A                                  7  2'Cost........:'
+     A                                  7  2'Cost.........:'
      A                                      DSPATR(HI)
      A            W0COST         7Y 2O  7 17EDTWRD('  ,   .  ')
-     A                                  8  2'Price.......:'
+     A                                  8  2'Price........:'
      A                                      DSPATR(HI)
      A            W0PRICE        7Y 2O  8 17EDTWRD('  ,   .  ')
-     A                                  9  2'Discount....:'
+     A                                  9  2'Discount.....:'
      A                                      DSPATR(HI)
      A            W0DISC         2S 0O  9 17
-     A                                 10  2'Quantity....:'
+     A                                 10  2'Quantity.....:'
      A                                      DSPATR(HI)
      A            W0QTY          5Y 0O 10 17EDTCDE(Z)
      A                                 11  2'Ord Threshold:'
      A                                      DSPATR(HI)
      A            W0THRESH       5Y 0O 11 17EDTCDE(Z)
-     A                                 12  2'Origin......:'
+     A                                 12  2'Origin.......:'
      A                                      DSPATR(HI)
      A            W0ORIG        25A  O 12 17
+     A                                 13  2'Supplier.....:'
+     A                                      DSPATR(HI)
+     A            W0SUPDESC     45   O 13 17
      A* --- White Function Key Footer ---
      A                                 14  2'F12=Cancel'
      A                                      COLOR(BLU)
@@ -120,48 +123,55 @@
      A* POPUP OVERLAY WINDOW: INVENTORY DETAIL ADD/MODIFY              *
      A*================================================================*
      A          R INVWIN01
-     A*%%TS  SD  20260805  021411  BRIANHD71   REL-V7R5M0  5770-WDS
-     A                                      WINDOW(5 7 15 65)
+     A*%%TS  SD  20261207  035108  BRIANHD71   REL-V7R5M0  5770-WDS
+     A                                      WINDOW(4 5 16 72)
      A                                      WDWBORDER((*COLOR WHT))
      A                                      RMVWDW
-     A            W1HEADER      10A  O  2 27COLOR(WHT)
+     A            W1HEADER      10A  O  2 29COLOR(WHT)
      A* --- Inventory Fields (Output Only) ---
-     A                                  4  2'Item Number.:'
+     A                                  4  2'Item Number..:'
      A                                      DSPATR(HI)
-     A            W1ITEM         5A  O  4 17COLOR(GRN)
-     A                                  5  2'Category....:'
+     A            W1ITEM         5A  O  4 17
+     A                                  5  2'Category.....:'
      A                                      DSPATR(HI)
-     A            W1CATNUM       4A  B  5 26CHECK(ER)
-     A            W1CAT         25A  O  5 32
-     A                                  6  2'Description.:'
+     A                                  5 17'0000'
+     A                                      COLOR(BLU)
+     A            W1CATNUM       4A  B  5 22CHECK(ER)
+     A            W1CAT         25A  O  5 27
+     A                                  6  2'Description..:'
      A                                      DSPATR(HI)
      A            W1DESC        45A  B  6 17
-     A                                  7  2'Cost........:'
+     A                                  7  2'Cost.........:'
      A                                      DSPATR(HI)
      A            W1COST         8A  B  7 17
-     A                                  8  2'Price.......:'
+     A                                  8  2'Price........:'
      A                                      DSPATR(HI)
      A            W1PRICE        8A  B  8 17
-     A                                  9  2'Discount....:'
+     A                                  9  2'Discount.....:'
      A                                      DSPATR(HI)
      A            W1DISC         2A  B  9 17
-     A                                 10  2'Quantity....:'
+     A                                 10  2'Quantity.....:'
      A                                      DSPATR(HI)
      A            W1QTY          5Y 0B 10 17EDTCDE(Z)
      A                                 11  2'Ord Threshold:'
      A                                      DSPATR(HI)
      A            W1THRESH       5Y 0B 11 17EDTCDE(Z)
-     A                                 12  2'Origin......:'
+     A                                 12  2'Origin.......:'
      A                                      DSPATR(HI)
      A                                 12 17'0000'
      A                                      COLOR(BLU)
-     A            W1ORIGNUM      4A  B 12 26CHECK(ER)
-     A            W1ORIG        25A  O 12 33
-     A                                  5 17'0000'
+     A            W1ORIGNUM      4A  B 12 22CHECK(ER)
+     A            W1ORIG        25A  O 12 27
+     A                                 13  2'Supplier.....:'
+     A                                      DSPATR(HI)
+     A                                 13 17'0000'
      A                                      COLOR(BLU)
-     A                                 14  3'Enter then F5=Save'
+     A            W1SUPNUM       4A  B 13 22CHECK(ER)
+     A            W1SUPDESC     45A  O 13 27
+     A* --- White Function Key Footer ---
+     A                                 15  3'Enter then F5=Save'
      A                                      COLOR(BLU)
-     A                                 14 24'F7=Copy'
+     A                                 15 24'F7=Copy'
      A                                      COLOR(BLU)
-     A                                 14 33'F12=Cancel'
+     A                                 15 33'F12=Cancel'
      A                                      COLOR(BLU)
