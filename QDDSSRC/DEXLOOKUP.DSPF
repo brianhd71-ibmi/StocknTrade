@@ -2,7 +2,7 @@
      A*===============================================================
      A* FILE NAME : dCatLookup
      A* DESCRIPTION: STOCK'N TRADE CATEGORY LOOKUP WINDOW
-     A*=============================================================== 
+     A*===============================================================
      A*%%EC
      A                                      DSPSIZ(24 80 *DS4)
      A                                      INDARA
@@ -27,14 +27,14 @@
      A  33                                  SFLCLR
      A  34                                  SFLEND(*MORE)
      A*
-     A                                  1 16'SUPPLIER LOOKUP'
+     A                                  1 25'SUPPLIER LOOKUP'
      A                                      DSPATR(HI)
      A* Search Field at the Top
      A                                  2  1'F12=Cancel'
      A                                      COLOR(BLU)
      A                                  3 19'Search..:'
      A                                      DSPATR(HI)
-     A            SRCHSUPPLR    10A  B  3 40
+     A            SRCHSUPPLR    10A  B  3 29
      A                                  4  6'1=Select'
      A                                      COLOR(BLU)
      A* Column Headers
