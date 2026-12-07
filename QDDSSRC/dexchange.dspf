@@ -1,0 +1,147 @@
+     A*%%TS  SD  20261112  130224  BRIANHD71   REL-V7R5M0  5770-WDS
+     A*===============================================================
+     A* FILE NAME : dInvMaster
+     A* DESCRIPTION: STOCK'N TRADE Application Display
+     A*===============================================================
+     A*%%EC
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A                                      PRINT
+     A                                      CA03(03 'EXIT')
+     A                                      CA05(05 'SAVE')
+     A                                      CA06(06 'ADD NEW ENTRY')
+     A                                      CA07(07 'COPY')
+     A                                      CA12(12 'CANCEL')
+     A*================================================================*
+     A* TOP HALF: SUBFILE DATA ROW RECORD                              *
+     A*================================================================*
+     A          R SFLREC                    SFL
+     A*  99                                  SFLNXTCHG
+     A*%%TS  SD  20260726  050841  BRIANHD71   REL-V7R5M0  5770-WDS
+     A            SFLOPT         1A  B  7  2
+     A            SFLSUPNUM      5A  O  7  5
+     A            SFLSUPDESC    45A  O  7 12
+     A*================================================================*
+     A* TOP HALF: SUBFILE CONTROL RECORD                               *
+     A*================================================================*
+     A          R SFLCTL                    SFLCTL(SFLREC)
+     A*%%TS  SD  20260812  175817  BRIANHD71   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(0015)
+     A                                      SFLPAG(0014)
+     A  31                                  SFLDSP
+     A  32                                  SFLDSPCTL
+     A  33                                  SFLCLR
+     A  34                                  SFLEND(*MORE)
+     A                                      OVERLAY
+     A*----------------------------------------------------------------*
+     A            TODAY         10A  O  1  2
+     A                                  2  2TIME(*SYS)
+     A                                  3 21'SEARCH SUPPLIER..:'
+     A                                      COLOR(WHT)
+     A            SRCHSUPPLR    10A  B  3 40
+     A*----------------------------------------------------------------*
+     A                                  4  2'1=View 2=Edit'
+     A                                      COLOR(BLU)
+     A                                  5  2'O'
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A                                  5  5'ITEM '
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A                                  5 12'DESCRIPTION                       -
+     A                                                 '
+     A                                      DSPATR(UL HI)
+     A                                  1 67'The Exchange..'
+     A                                      DSPATR(HI)
+     A*----------------------------------------------------------------*
+     A* FOOTER / ERROR SECTION
+     A*----------------------------------------------------------------*
+     A          R FOOTER
+     A                                 23 22'F3=EXIT'
+     A                                      COLOR(BLU)
+     A                                 23 32'F6=Add New'
+     A                                      COLOR(BLU)
+     A                                 23  1'STOCK''N TRADE'
+     A                                      DSPATR(HI)
+     A            MSG           60A  O 24  2DSPATR(HI)
+     A*================================================================*
+     A* POPUP OVERLAY WINDOW: INVENTORY DETAIL DISPLAY                 *
+     A*================================================================*
+     A          R SUPWIN00
+     A*%%TS  SD  20261112  130224  BRIANHD71   REL-V7R5M0  5770-WDS
+     A                                      WINDOW(5 7 15 65)
+     A                                      WDWBORDER((*COLOR WHT))
+     A                                      RMVWDW
+     A                                  2 27'View Supplier'
+     A                                      COLOR(WHT)
+     A* --- Inventory Fields (Output Only) ---
+     A                                  4  2'Supplier Number:'
+     A                                      DSPATR(HI)
+     A            W0SUPNUM       5A  O  4 19COLOR(GRN)
+     A                                  6  2'Description....:'
+     A                                      DSPATR(HI)
+     A            W0SUPDESC     45A  O  6 19
+     A                                  7  2'Address........:'
+     A                                      DSPATR(HI)
+     A            W0SUPADDR     45A  O  7 19
+     A                                 14  2'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  8  2'City:'
+     A                                      DSPATR(HI)
+     A            W0SUPCITY     20   O  8  8
+     A                                  8 31'State:'
+     A                                      DSPATR(HI)
+     A            W0SUPSTATE     2   O  8 38
+     A                                  8 42'Zip:'
+     A                                      DSPATR(HI)
+     A            W0SUPZIP      10   O  8 47
+     A                                  9  2'Phone:'
+     A                                      DSPATR(HI)
+     A            W0SUPPHONE    13   O  9 17
+     A                                 10  2'Email:'
+     A                                      DSPATR(HI)
+     A            W0SUPMAIL     40   O 10 17
+     A                                 11  2'Contact:'
+     A                                      DSPATR(HI)
+     A            W0SUPCNTCT    40   O 11 17
+     A*================================================================*
+     A* POPUP OVERLAY WINDOW: INVENTORY DETAIL ADD/MODIFY              *
+     A*================================================================*
+     A          R SUPWIN01
+     A*%%TS  SD  20261102  233851  BRIANHD71   REL-V7R5M0  5770-WDS
+     A                                      WINDOW(5 7 15 65)
+     A                                      WDWBORDER((*COLOR WHT))
+     A                                      RMVWDW
+     A            W1HEADER      13A  O  2 27COLOR(WHT)
+     A* --- Inventory Fields (Output Only) ---
+     A                                  4  2'Supplier Number:'
+     A                                      DSPATR(HI)
+     A            W1SUPNUM       5A  O  4 19COLOR(GRN)
+     A                                  6  2'Description....:'
+     A                                      DSPATR(HI)
+     A            W1SUPDESC     45A  B  6 19
+     A                                  7  2'Address........:'
+     A                                      DSPATR(HI)
+     A            W1SUPADDR     45A  B  7 19
+     A                                  8  2'City:'
+     A                                      DSPATR(HI)
+     A            W1SUPCITY     20   B  8  8
+     A                                  8 31'State:'
+     A                                      DSPATR(HI)
+     A            W1SUPSTATE     2   B  8 38
+     A                                  8 42'Zip:'
+     A                                      DSPATR(HI)
+     A            W1SUPZIP      10   B  8 47
+     A                                  9  2'Phone:'
+     A                                      DSPATR(HI)
+     A            W1SUPPHONE    13   B  9 17
+     A                                 10  2'Email:'
+     A                                      DSPATR(HI)
+     A            W1SUPMAIL     40   B 10 17
+     A                                 11  2'Contact:'
+     A                                      DSPATR(HI)
+     A            W1SUPCNTCT    40   B 11 17
+     A                                 14  3'Enter then F5=Save'
+     A                                      COLOR(BLU)
+     A                                 14 25'F12=Cancel'
+     A                                      COLOR(BLU)

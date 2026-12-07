@@ -1,6 +1,6 @@
       ****************************************************************
       *      ________________                                        *
-      *      |Vintage        |    R.P. Vintage LLC.                  *
+      *      |Classic        |    R.P. Classic LLC.                  * 
       *      |   Software    |    4777 W. Daybreak Rim way.          *
       *      |      Solutions|    South Jordan, UT 84009             *
       *      |_______________|                                       *
@@ -18,6 +18,7 @@
       *                                                              *
       *   Date     Pgmr  Req    Description                          *
       * 10/11/2026  bl   M001   Add ability to copy an existing item *
+      * 12/02/2026  bl   M002   Add Supplier info                    *
       ****************************************************************
 **FREE
 ctl-opt dftactgrp(*no) actgrp(*caller);
@@ -30,6 +31,11 @@ end-pr;
 dcl-pr promptOrgFields extpgm('ORGLOOKUP');
   *n       char(4);
   *n       char(25);
+end-pr;
+
+dcl-pr promptSupplierFields extpgm('EXLOOKUP');
+  *n       char(4);
+  *n       char(45);
 end-pr;
 
 
@@ -57,11 +63,10 @@ end-ds;
 
 // Standalone Variables
 dcl-s rrn          int(5);
-dcl-s nextItemNum  char(5) dtaara('YOURLIB/NEXTITEM');
-dcl-s saveCategory char(25);
+dcl-s nextItemNum  char(5) dtaara('BRIANHD711/NEXTITEM');
 dcl-s saveCatNum   char(4);
-dcl-s saveOrigin   char(25);
 dcl-s saveOrgNum   char(4);
+dcl-s saveSupNum   char(4);
 dcl-s wkSearch     char(45);
 
 //--------------------------------------------------------
@@ -88,10 +93,6 @@ dow not exit;
     exsr clearFormFields;
     addItem();
   endif;
-
-  if SRCHITEM <> *blanks;
-    exsr InitSubfile;
-  endif;
 enddo;
 
 *inlr = *on;
@@ -112,6 +113,8 @@ begsr clearFormFields;
     w1thresh = 0;
     w1OrigNum = '';
     w1orig = '';
+    w1SupNum = '';
+    w1SupDesc = '';
 endsr;
 // =================================================================*
 // SUBROUTINE: Initialize, Clear, and Load the Subfile List
@@ -199,6 +202,11 @@ begsr ProcessSubfileSelections;
            w0Cat = db_category;
          endif;
 
+        exec sql select supdesc
+               into :w0Supdesc
+               from supplier
+               where supnumber = :supnum;
+
          exfmt invwin00;
        endif;
      when sflopt = '2';
@@ -206,6 +214,7 @@ begsr ProcessSubfileSelections;
 
            saveCatNum = w1CatNum;
            saveOrgNum = w1OrigNum;
+           saveSupNum = w1SupNum;
          dow save = *off;
            exfmt invwin01;
 
@@ -229,9 +238,14 @@ begsr ProcessSubfileSelections;
              catnum = w1CatNum;
            endif;
 
-           if saveOrgnum <> w1OrigNum;
-              getOriginFields();
+           if saveOrgNum <> w1OrigNum;
+             getOriginFields();
              origNum = w1OrigNum;
+           endif;
+
+           if saveSupNum <> w1SupNum;
+             getSupplierFields();
+             supnum = w1SupNum;
            endif;
 
            if copy = *on;
@@ -270,16 +284,22 @@ dcl-proc addItem;
     dow cancel = *off and  save = *off;
       saveCatNum = w1CatNum;
       saveOrgNum = w1OrigNum;
+      saveSupNum = w1SupNum;
       exfmt invwin01;
       itemnumber = w1item;
 
-      if saveCatnum <> w1CatNum;
+      if saveCatNum <> w1CatNum;
         getCategoryFields();
         iter;
       endif;
 
-      if saveOrgnum <> w1OrigNum;
+      if saveOrgNum <> w1OrigNum;
         getOriginFields();
+        iter;
+      endif;
+
+      if saveSupNum <> w1SupNum;
+        getSupplierFields();
         iter;
       endif;
 
@@ -291,6 +311,7 @@ dcl-proc addItem;
       itemqty   = w1qty;
       ordthresh = w1thresh;
       origNum = w1OrigNum;
+      SupNum = w1SupNum;
 
       if copy = *on;
         save = *on;
@@ -340,6 +361,22 @@ dcl-proc getOriginFields;
 
 end-proc;
 // =================================================================*
+// PROCEDURE: returns the category description
+// =================================================================*
+dcl-proc getSupplierFields;
+
+  if not cancel;
+    exec sql select supnum, supdesc
+               into :w1SupNum, :w1SupDesc
+               from supplier
+              where supnum = :w1SupNum;
+    if sqlstate <> '00000';
+      promptSupplierFields(w1SupNum : w1SupDesc);
+    endif;
+  endif;
+
+end-proc;
+// =================================================================*
 // PROCEDURE: Loads form with data for editing
 // =================================================================*
 dcl-proc loadFormFields;
@@ -357,15 +394,24 @@ dcl-proc loadFormFields;
     w1qty   = itemqty;
     w1thresh = ordthresh;
 
+    w1OrigNum = orignum;
     chain orignum OrgLookup;
     if %found(OrgLookup);
       w1Orig = db_origin;
     endif;
 
+    w1CatNum = catnum;
     chain catnum CatLookup;
     if %found(CatLookup);
       w1Cat = db_category;
     endif;
+
+    exec sql select supnumber, supdesc
+               into :w1SupNum, :w1SupDesc
+               from supplier
+               where supnumber = :supnum;
+
+    //evalr w1SupDesc = %trim(w1SupDesc);
   endif;
 
 end-proc;

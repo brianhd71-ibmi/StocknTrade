@@ -23,3 +23,16 @@ CREATE TABLE OrgLookup (
     Origin   VARCHAR(25) NOT NULL,
     PRIMARY KEY (OrgNumber)          
 );
+
+CREATE TABLE Supplier (
+    SupNumber  CHAR(4) NOT NULL,
+    SupDesc    VARCHAR(45) NOT NULL,
+    SupAddr    VARCHAR(30) NOT NULL,
+    SupCity	   VARCHAR(20) NOT NULL,
+    SupState   CHAR(2) NOT NULL,
+    SupZip     VARCHAR(10) NOT NULL,
+    SupPhone   CHAR(13)    NOT NULL,
+    SupMail	   VARCHAR(40) NOT NULL,
+    SupContact VARCHAR(40) NOT NULL,
+    PRIMARY KEY (SupNumber)          
+);

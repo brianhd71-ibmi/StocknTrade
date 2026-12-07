@@ -1,7 +1,7 @@
 ## Stock'n Trade (INVSTOCK) — User Operations Manual
 This guide outlines how to navigate and manage inventory using the Stock'n Trade green-screen terminal interface. 
 Note: See section - Setup located below before you begin
-![alt text](0F6ADC31-4FE4-4A80-A980-87CFD10549DF_1_105_c.jpeg)
+![alt text](mstockmenu.png)
 ------------------------------
 ## 🖥️ Screen Layout Overview
 ![alt text](071573AD-2E5E-4347-8F0E-11E5E9F62DD6.png)
@@ -44,10 +44,10 @@ When selecting 2=Edit on a grid item or pressing F6=Add New, a dedicated modal w
 
 * F7=Copy Item: duplicate the selected item record into a new entry so you can reuse category, pricing, and quantity defaults without rekeying all details.
 
-## 🔍 Interactive Category & Origin Lookups
-To prevent manual data entry errors and speed up processing, both the Category and Origin input fields feature automated subprogram lookups:
+## 🔍 Interactive Category, Origin and Supplier Lookups
+To prevent manual data entry errors and speed up processing,the Category, Origin and Supplier input fields feature automated subprogram lookups:
 ![alt text](E32D0DB7-49E2-4493-B025-70EFAF751181.png)
-![alt text](49EF4EB7-76BD-47C1-BFE2-494983DDEC33.png)
+![alt text](addedititem.png)
 
 * Forced Lookup: Key in 0000 into the code field and press [Enter] to intentionally trigger a lookup search list window.
 * Direct Entry: Key in a known 4-digit code directly into the target field.
@@ -76,10 +76,11 @@ You must modifiy the source code in InStock, ItemCat, ItemOrg and Terminal respe
 * Download and save DDS and RPGLE members to appropriate folders and compile
 * Optional to download menu objects
   
-## Set lookup data for categories and origins
- For these two standardized fields you will want to set up date for the user to choose from rather than keying in whatever they think is appropriate.  To add data to these two simple applications: 
+## Set lookup data for categories, origins and supplier
+ For these standardized fields you will want to set up data for the user to choose from rather than keying in whatever they think is appropriate.  To add data to these two simple applications: 
  * call itemcat - click F6 to add a category, or place a 2 on an existing category to edit
  * call itemorg - click F6 to add an origin , or place a 2 on an existing origin to edit
+ * call exchange - click F6 to add a supplier , or place a 2 on an existing supplier to edit.  
 
 
 ## New files added (reports, terminal UI, and print files)
