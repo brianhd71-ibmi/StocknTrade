@@ -3,6 +3,7 @@ MSTOCKQQ,1
 0002 call instock
 0003 call itemcat
 0004 call itemorg
+0005 call exchange
 0010 call osalesrpt
 0011 call stocklist
 0013 wrksplf
