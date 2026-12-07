@@ -27,7 +27,7 @@
      A  33                                  SFLCLR
      A  34                                  SFLEND(*MORE)
      A*
-     A                                  1 16'STOCK LOOKUP'
+     A                                  1 16'SUPPLIER LOOKUP'
      A                                      DSPATR(HI)
      A* Search Field at the Top
      A                                  2  1'F12=Cancel'
