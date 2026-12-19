@@ -3,7 +3,12 @@
 An end-to-end Point-of-Sale and Inventory Management application engineered natively for IBM i using **100% Free-Format RPGLE**, **Embedded SQL (SQLRPGLE)**, and **DDS Display/Printer Files**.
 
 ## 📸 Application Showcase
-*(Tip: Rename your uploaded screenshots in your repo to descriptive names like `main-menu.png`, `inventory-grid.png`, and `pos-checkout.png` and link them right here so recruiters see the green-screen UI immediately.)*
+![alt text](Main-Menu.png)
+![alt text](Inventory-Grid.png)
+![alt text](AddOrEditItem.png)
+![alt text](POS-Checkout.jpeg)
+![alt text](CategoryLookup.png)
+![alt text](SalesReportDisplay.jpeg)
 
 ## 🏗️ Technical & Architectural Highlights
 * **Modern RPG Development:** Built entirely in Free-Format RPGLE and SQLRPGLE with modular subprogram architecture and embedded SQL cursors—avoiding legacy fixed-format syntax.
